@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/gas_alert.dart';
 import '../services/firebase_service.dart';
+import '../services/notification_service.dart';
 import 'alerts_screen.dart';
 import 'control_screen.dart';
 import 'dashboard_screen.dart';
@@ -15,7 +17,44 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   final FirebaseService _firebaseService = FirebaseService();
+  final Set<String> _seenAlertIds = {};
+  StreamSubscription<List<GasAlert>>? _alertsSub;
+  bool _initialLoadDone = false;
   int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _alertsSub = _firebaseService.alertsStream(limit: 20).listen((alerts) {
+      if (!_initialLoadDone) {
+        for (final alert in alerts) {
+          _seenAlertIds.add(alert.id);
+        }
+        _initialLoadDone = true;
+        return;
+      }
+
+      for (final alert in alerts) {
+        if (!_seenAlertIds.contains(alert.id)) {
+          _seenAlertIds.add(alert.id);
+          if (!alert.acknowledged) {
+            NotificationService.instance.showGasAlert(
+              id: alert.id.hashCode & 0x7fffffff,
+              gasValue: alert.gasValue,
+              threshold: alert.threshold,
+              actionTaken: alert.actionTaken,
+            );
+          }
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _alertsSub?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
