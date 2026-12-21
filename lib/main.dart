@@ -22,6 +22,18 @@ class GasGuardApp extends StatelessWidget {
       title: 'GasGuard IoT',
       theme: AppTheme.darkTheme,
       home: const HomeShell(),
+      builder: (context, child) {
+          final mq = MediaQuery.of(context);
+          return MediaQuery(
+            data: mq.copyWith(
+              textScaler: mq.textScaler.clamp(
+                minScaleFactor: 0.9,
+                maxScaleFactor: 1.18,
+              ),
+            ),
+            child: child!,
+          );
+},
     );
   }
 }
