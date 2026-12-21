@@ -17,6 +17,11 @@ class AppTheme {
       scaffoldBackgroundColor: background,
       colorScheme: const ColorScheme.dark(
         primary: accentColor,
+        onPrimary: background,
+        secondary: accentColor,
+        onSecondary: background,
+        secondaryContainer: Color(0xFF0C4A6E),
+        onSecondaryContainer: Color(0xFFE0F2FE),
         surface: surface,
         error: dangerColor,
       ),
@@ -34,7 +39,27 @@ class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: accentColor.withValues(alpha: 0.2),
+        indicatorColor: accentColor.withValues(alpha: 0.22),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const IconThemeData(color: accentColor, size: 24);
+          }
+          return IconThemeData(color: Colors.grey.shade400, size: 23);
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const TextStyle(
+              color: accentColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            );
+          }
+          return TextStyle(
+            color: Colors.grey.shade400,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          );
+        }),
       ),
     );
   }

@@ -58,7 +58,7 @@ class StatsScreen extends StatelessWidget {
                         physics: const NeverScrollableScrollPhysics(),
                         mainAxisSpacing: 12,
                         crossAxisSpacing: 12,
-                        childAspectRatio: 1.38,
+                        childAspectRatio: 1.18,
                         children: [
                           StatCard(
                             title: 'Daily Average',

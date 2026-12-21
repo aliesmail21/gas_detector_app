@@ -33,15 +33,18 @@ class GasLineChart extends StatelessWidget {
     final double maxVal = points
         .map((p) => p.gasValue.toDouble())
         .fold<double>(threshold.toDouble(), (a, b) => a > b ? a : b);
-    final double maxY = (maxVal + 100).clamp(600, 1000);
+    final double roundedMax = (((maxVal + 80) / 100).ceil() * 100)
+        .toDouble()
+        .clamp(600, 1000);
 
     return LineChart(
       LineChartData(
         minY: 0,
-        maxY: maxY,
+        maxY: roundedMax,
         gridData: FlGridData(
           show: true,
           drawVerticalLine: false,
+          horizontalInterval: 200,
           getDrawingHorizontalLine: (_) => FlLine(
             color: Colors.white.withValues(alpha: 0.08),
             strokeWidth: 1,
@@ -54,7 +57,8 @@ class GasLineChart extends StatelessWidget {
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 40,
+              reservedSize: 38,
+              interval: 200,
               getTitlesWidget: (value, meta) {
                 return Text(
                   value.toInt().toString(),
@@ -90,16 +94,6 @@ class GasLineChart extends StatelessWidget {
               color: AppTheme.dangerColor,
               strokeWidth: 1.5,
               dashArray: [6, 4],
-              label: HorizontalLineLabel(
-                show: true,
-                alignment: Alignment.topRight,
-                style: const TextStyle(
-                  color: AppTheme.dangerColor,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
-                labelResolver: (_) => 'Threshold: $threshold',
-              ),
             ),
           ],
         ),
@@ -107,6 +101,7 @@ class GasLineChart extends StatelessWidget {
           LineChartBarData(
             spots: spots,
             isCurved: true,
+            preventCurveOverShooting: true,
             color: AppTheme.accentColor,
             barWidth: 2.5,
             dotData: const FlDotData(show: false),

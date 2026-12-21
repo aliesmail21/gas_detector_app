@@ -169,7 +169,7 @@ class DashboardScreen extends StatelessWidget {
                           physics: const NeverScrollableScrollPhysics(),
                           mainAxisSpacing: 12,
                           crossAxisSpacing: 12,
-                          childAspectRatio: 1.45,
+                          childAspectRatio: 1.6,
                           children: [
                             _InfoGlassTile(
                               title: 'Buzzer Alarm',
@@ -244,7 +244,7 @@ class _HeroGaugeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 20),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       decoration: BoxDecoration(
         color: AppTheme.surface.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(24),
@@ -260,8 +260,8 @@ class _HeroGaugeCard extends StatelessWidget {
       child: Column(
         children: [
           SizedBox(
-            width: 230,
-            height: 200,
+            width: 210,
+            height: 178,
             child: TweenAnimationBuilder<double>(
               tween: Tween<double>(end: gasValue.toDouble().clamp(0, 1000)),
               duration: const Duration(milliseconds: 550),
