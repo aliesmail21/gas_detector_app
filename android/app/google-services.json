@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "289863292706",
+    "firebase_url": "https://gas-detector-iot-2aa2d-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "gas-detector-iot-2aa2d",
+    "storage_bucket": "gas-detector-iot-2aa2d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:289863292706:android:782447456b1cfb368f377b",
+        "android_client_info": {
+          "package_name": "com.example.gas_detector_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCXU-i-JVVFHbbbS2xt8ND3AoBn7AQwp8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
